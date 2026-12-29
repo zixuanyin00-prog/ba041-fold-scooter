@@ -1,0 +1,18 @@
+Blender 5.2.3 LTS | 4 scenes | 666 objects | 19 materials
+External resources missing: 0. Linked libraries: 0. Live simulations: 0.
+No third-party extensions are used. Kinematics and lamp keys are embedded in the file.
+Rig bones: Travel, Mast, Release, Pin, Wheel F, Wheel R
+No orphan materials, objects, mesh data or actions. No media paths in the scene.
+Editable material socket: OK. Temporary change restored.
+01_Fold CYCLES 1920 x 1080 at 24 fps RGB 16 bit AgX AgX - Medium High Contrast exposure -0.36 shutter 0.29 //../04_render/01_Fold/BA041_
+Evaluated product vertices 174990 | driven groups 6
+01_Fold [1..120] | 48 samples max | animated camera | minimum top/rear tyre gap 103.501 mm | top above fender 61.526 mm | contact error <= 0.0000 mm
+02_Rise CYCLES 1920 x 1080 at 24 fps RGB 16 bit AgX AgX - Medium High Contrast exposure -0.36 shutter 0.26 //../04_render/02_Rise/BA041_
+02_Rise [121..240] | 48 samples max | animated camera | minimum top/rear tyre gap 103.501 mm | top above fender 61.526 mm | contact error <= 0.0000 mm
+03_Lock CYCLES 1920 x 1080 at 24 fps RGB 16 bit AgX AgX - Medium High Contrast exposure -0.36 shutter 0.2 //../04_render/03_Lock/BA041_
+03_Lock [241..288] | 72 samples max | animated camera | minimum top/rear tyre gap 962.156 mm | top above fender 649.413 mm | contact error <= 0.0000 mm
+04_Run CYCLES 1920 x 1080 at 24 fps RGB 16 bit AgX AgX - Medium High Contrast exposure -0.36 shutter 0.38 //../04_render/04_Run/BA041_
+04_Run [289..432] | 48 samples max | animated camera | minimum top/rear tyre gap 962.156 mm | top above fender 649.413 mm | contact error <= 0.0033 mm
+Green lamp established f280. No translation through f289. Final travel 6.000 m / spin 60.000 rad.
+Whole bounding envelope past right frame edge from f421 through f432.
+PASS: 432 frames. Motion table saved.

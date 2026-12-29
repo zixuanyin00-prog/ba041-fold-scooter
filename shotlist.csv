@@ -1,0 +1,5 @@
+﻿shot,scene,in_tc,out_tc_exclusive,first,middle,last,frames,seconds,fps,width,height,bit_depth,max_samples,action_zh,camera_zh,sequence,proxy,recheck
+01,01_Fold,00:00:00:00,00:00:05:00,1,60,120,120,5,24,1920,1080,16,48,解锁、立管后折 75°,整车起幅，推近转轴，侧绕拉开,04_render/01_Fold/BA041_%04d.png,08_preview/shots/01_Fold.mp4,08_preview/rerender/BA041_0060.png
+02,02_Rise,00:00:05:00,00:00:10:00,121,180,240,120,5,24,1920,1080,16,48,从折叠态展开至直立,低位横移，绕到侧面并抬高视点,04_render/02_Rise/BA041_%04d.png,08_preview/shots/02_Rise.mp4,08_preview/rerender/BA041_0180.png
+03,03_Lock,00:00:10:00,00:00:12:00,241,264,288,48,2,24,1920,1080,16,72,拨杆回扣、插销入位、橙灯转绿,微距环绕并缓推，焦面跟随机构,04_render/03_Lock/BA041_%04d.png,08_preview/shots/03_Lock.mp4,08_preview/rerender/BA041_0264.png
+04,04_Run,00:00:12:00,00:00:18:00,289,360,432,144,6,24,1920,1080,16,48,同步滚动 6 米，向右离开并留半秒空景,平移跟拍、放慢镜头、让车出画,04_render/04_Run/BA041_%04d.png,08_preview/shots/04_Run.mp4,08_preview/rerender/BA041_0360.png
