@@ -1,0 +1,36 @@
+BA-041 / 01_Fold 1-120 | 02_Rise 121-240 | 03_Lock 241-288 | 04_Run 289-432 | 24 fps
+Frames 0001-0432 in numerical order, via standard input.
+ffmpeg -nostdin -n -v error -f image2pipe -framerate 24 -c:v png -threads 3 -i pipe:0 -ss 0 -t 18 -i '06_audio\BA041_foley.wav' -map 0:v:0 -map 1:a:0 -map_metadata -1 -vf scale=1920:1080:in_range=full:out_range=tv:out_color_matrix=bt709:flags=lanczos+accurate_rnd,format=yuv420p -c:v libx264 -threads:v 5 -profile:v high -g 48 -pix_fmt yuv420p -color_range tv -color_primaries bt709 -color_trc bt709 -colorspace bt709 -crf 14 -preset slow -force_key_frames 0,5,10,12 -c:a aac -ar 48000 -ac 2 -b:a 256k -movflags +faststart -metadata 'title=BA-041 / BA041_Fold_Release' '07_output\BA041_Fold_Release.partial.mp4'
+ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,r_frame_rate,nb_read_frames,sample_rate,channels,pix_fmt,duration:format=duration,size -of json '07_output\BA041_Fold_Release.partial.mp4'
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "24/1",
+            "duration": "18.000000",
+            "nb_read_frames": "432"
+        },
+        {
+            "codec_name": "aac",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0",
+            "duration": "18.000000",
+            "nb_read_frames": "844"
+        }
+    ],
+    "format": {
+        "duration": "18.000000",
+        "size": "15052139"
+    }
+}
+Wrote 07_output/BA041_Fold_Release.mp4 55134b10456fd7206fc78ec504e43bff88c4befd297562280f526b50b8e8e97b

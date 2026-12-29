@@ -1,0 +1,87 @@
+Python 3.12.10 NumPy 2.4.4 OpenCV 4.13.0 Pillow 13.0.0
+$ ffmpeg -version (first line)
+ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+$ ffprobe -version (first line)
+ffprobe version 9.0.2-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers
+$ ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,r_frame_rate,nb_read_frames,pix_fmt,color_space,channels,sample_rate,duration:format=duration,size -of compact '07_output\BA041_Fold_Release.mp4'
+stream|codec_name=h264|width=1920|height=1080|pix_fmt=yuv420p|color_space=bt709|r_frame_rate=24/1|duration=18.000000|nb_read_frames=432
+stream|codec_name=aac|sample_rate=48000|channels=2|r_frame_rate=0/0|duration=18.000000|nb_read_frames=844
+format|duration=18.000000|size=15052139
+exit 0
+$ ffmpeg -v error -xerror -threads 3 -i '07_output\BA041_Fold_Release.mp4' -f null -
+(empty stdout/stderr)
+exit 0
+$ ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,r_frame_rate,nb_read_frames,pix_fmt,color_space,channels,sample_rate,duration:format=duration,size -of compact '08_preview\BA041_Review_v1.mp4'
+stream|codec_name=h264|width=768|height=432|pix_fmt=yuv420p|color_space=bt709|r_frame_rate=24/1|duration=18.000000|nb_read_frames=432
+stream|codec_name=aac|sample_rate=48000|channels=2|r_frame_rate=0/0|duration=18.000000|nb_read_frames=844
+format|duration=18.000000|size=4083889
+exit 0
+$ ffmpeg -v error -xerror -threads 3 -i '08_preview\BA041_Review_v1.mp4' -f null -
+(empty stdout/stderr)
+exit 0
+$ ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,r_frame_rate,nb_read_frames,pix_fmt,color_space,channels,sample_rate,duration:format=duration,size -of compact '08_preview\inspection\BA041_OneTake.mp4'
+stream|codec_name=h264|width=960|height=540|pix_fmt=yuv420p|color_space=bt709|r_frame_rate=24/1|duration=18.000000|nb_read_frames=432
+stream|codec_name=aac|sample_rate=48000|channels=2|r_frame_rate=0/0|duration=18.000000|nb_read_frames=844
+format|duration=18.000000|size=3124458
+exit 0
+$ ffmpeg -v error -xerror -threads 3 -i '08_preview\inspection\BA041_OneTake.mp4' -f null -
+(empty stdout/stderr)
+exit 0
+$ ffmpeg -v error -i '07_output\BA041_Fold_Release.mp4' -map 0:a:0 -t 18 -f f32le - (PCM captured for comparison)
+WAV: 48000 Hz x 24 bit x 2 channels x 864000 samples/channel. Peak -1.514 dBFS.
+Source vs decoded AAC, zero-lag correlation by channel: [0.999882, 0.999878]
+$ ffmpeg -nostdin -v error -xerror -threads 3 -i '07_output\BA041_Fold_Release.mp4' -map 0:v:0 -vf scale=in_range=tv:out_range=full:in_color_matrix=bt709,format=bgr24 -threads 2 -f rawvideo - (raw frames captured for comparison)
+$ ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,r_frame_rate,nb_read_frames,pix_fmt,color_space,channels,sample_rate,duration:format=duration,size -of compact '08_preview\shots\01_Fold.mp4'
+stream|codec_name=h264|width=960|height=540|pix_fmt=yuv420p|color_space=bt709|r_frame_rate=24/1|duration=5.000000|nb_read_frames=120
+stream|codec_name=aac|sample_rate=48000|channels=2|r_frame_rate=0/0|duration=5.000000|nb_read_frames=235
+format|duration=5.000000|size=670716
+exit 0
+$ ffmpeg -v error -xerror -threads 3 -i '08_preview\shots\01_Fold.mp4' -f null -
+(empty stdout/stderr)
+exit 0
+TIMELINE 01_Fold 1 MAE8 0.000393 RMSE8 0.001237 MAX16 1 PSNR_dB 106.281
+REOPEN 01_Fold 60 MAE8 0.020448 RMSE8 0.054913 MAX16 169 PSNR_dB 73.337
+TIMELINE 01_Fold 60 MAE8 0.000168 RMSE8 0.000808 MAX16 1 PSNR_dB 109.980
+TIMELINE 01_Fold 120 MAE8 0.000268 RMSE8 0.001021 MAX16 1 PSNR_dB 107.947
+OK 01_Fold first 1 last 120 count 120 1920x1080 RGB16, CRC and decoded pixels checked.
+$ ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,r_frame_rate,nb_read_frames,pix_fmt,color_space,channels,sample_rate,duration:format=duration,size -of compact '08_preview\shots\02_Rise.mp4'
+stream|codec_name=h264|width=960|height=540|pix_fmt=yuv420p|color_space=bt709|r_frame_rate=24/1|duration=5.000000|nb_read_frames=120
+stream|codec_name=aac|sample_rate=48000|channels=2|r_frame_rate=0/0|duration=5.000000|nb_read_frames=235
+format|duration=5.000000|size=566133
+exit 0
+$ ffmpeg -v error -xerror -threads 3 -i '08_preview\shots\02_Rise.mp4' -f null -
+(empty stdout/stderr)
+exit 0
+TIMELINE 02_Rise 121 MAE8 0.000383 RMSE8 0.001221 MAX16 1 PSNR_dB 106.395
+REOPEN 02_Rise 180 MAE8 0.021120 RMSE8 0.055661 MAX16 180 PSNR_dB 73.220
+TIMELINE 02_Rise 180 MAE8 0.000291 RMSE8 0.001063 MAX16 1 PSNR_dB 107.598
+TIMELINE 02_Rise 240 MAE8 0.000217 RMSE8 0.000919 MAX16 1 PSNR_dB 108.863
+OK 02_Rise first 121 last 240 count 120 1920x1080 RGB16, CRC and decoded pixels checked.
+$ ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,r_frame_rate,nb_read_frames,pix_fmt,color_space,channels,sample_rate,duration:format=duration,size -of compact '08_preview\shots\03_Lock.mp4'
+stream|codec_name=h264|width=960|height=540|pix_fmt=yuv420p|color_space=bt709|r_frame_rate=24/1|duration=2.000000|nb_read_frames=48
+stream|codec_name=aac|sample_rate=48000|channels=2|r_frame_rate=0/0|duration=2.000000|nb_read_frames=94
+format|duration=2.000000|size=275429
+exit 0
+$ ffmpeg -v error -xerror -threads 3 -i '08_preview\shots\03_Lock.mp4' -f null -
+(empty stdout/stderr)
+exit 0
+TIMELINE 03_Lock 241 MAE8 0.000286 RMSE8 0.001055 MAX16 1 PSNR_dB 107.670
+REOPEN 03_Lock 264 MAE8 0.018900 RMSE8 0.053360 MAX16 179 PSNR_dB 73.586
+TIMELINE 03_Lock 264 MAE8 0.000145 RMSE8 0.000751 MAX16 1 PSNR_dB 110.620
+TIMELINE 03_Lock 288 MAE8 0.000083 RMSE8 0.000567 MAX16 1 PSNR_dB 113.055
+OK 03_Lock first 241 last 288 count 48 1920x1080 RGB16, CRC and decoded pixels checked.
+$ ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,r_frame_rate,nb_read_frames,pix_fmt,color_space,channels,sample_rate,duration:format=duration,size -of compact '08_preview\shots\04_Run.mp4'
+stream|codec_name=h264|width=960|height=540|pix_fmt=yuv420p|color_space=bt709|r_frame_rate=24/1|duration=6.000000|nb_read_frames=144
+stream|codec_name=aac|sample_rate=48000|channels=2|r_frame_rate=0/0|duration=6.000000|nb_read_frames=282
+format|duration=6.000000|size=492635
+exit 0
+$ ffmpeg -v error -xerror -threads 3 -i '08_preview\shots\04_Run.mp4' -f null -
+(empty stdout/stderr)
+exit 0
+TIMELINE 04_Run 289 MAE8 0.000173 RMSE8 0.000822 MAX16 1 PSNR_dB 109.837
+REOPEN 04_Run 360 MAE8 0.021225 RMSE8 0.056439 MAX16 177 PSNR_dB 73.099
+TIMELINE 04_Run 360 MAE8 0.000276 RMSE8 0.001036 MAX16 1 PSNR_dB 107.823
+TIMELINE 04_Run 432 MAE8 0.000230 RMSE8 0.000945 MAX16 1 PSNR_dB 108.620
+OK 04_Run first 289 last 432 count 144 1920x1080 RGB16, CRC and decoded pixels checked.
+All 432 decoded master frames compared to PNGs. Minimum PSNR 40.265 dB. Maximum frame MAE 1.3442 / 255.
+PASS: 432 unique source frames. No gaps, duplicates or unexpected filenames.

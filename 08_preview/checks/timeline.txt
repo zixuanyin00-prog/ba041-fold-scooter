@@ -1,0 +1,20 @@
+Blender 5.2.3 LTS / VSE / 1920x1080 / 24 fps / f1-f432
+All 433 distinct media files resolve via relative paths within the moved folder.
+01_Fold frames 1 120 elements 120 colorspace sRGB
+02_Rise frames 121 240 elements 120 colorspace sRGB
+03_Lock frames 241 288 elements 48 colorspace sRGB
+04_Run frames 289 432 elements 144 colorspace sRGB
+Stereo mix: 432 frames, gain 1.0, unmuted. H264 / AAC export preset.
+Decoded timeline frame 1
+Decoded timeline frame 60
+Decoded timeline frame 120
+Decoded timeline frame 121
+Decoded timeline frame 180
+Decoded timeline frame 240
+Decoded timeline frame 241
+Decoded timeline frame 264
+Decoded timeline frame 288
+Decoded timeline frame 289
+Decoded timeline frame 360
+Decoded timeline frame 432
+PASS: edit opened, metadata checked and 12 frames decoded.

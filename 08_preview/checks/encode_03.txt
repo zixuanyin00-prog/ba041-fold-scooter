@@ -1,0 +1,36 @@
+BA-041 / 01_Fold 1-120 | 02_Rise 121-240 | 03_Lock 241-288 | 04_Run 289-432 | 24 fps
+Frames 0241-0288 in numerical order, via standard input.
+ffmpeg -nostdin -n -v error -f image2pipe -framerate 24 -c:v png -threads 3 -i pipe:0 -ss 10 -t 2 -i '06_audio\BA041_foley.wav' -map 0:v:0 -map 1:a:0 -map_metadata -1 -vf scale=960:540:in_range=full:out_range=tv:out_color_matrix=bt709:flags=lanczos+accurate_rnd,format=yuv420p -c:v libx264 -threads:v 5 -profile:v high -g 48 -pix_fmt yuv420p -color_range tv -color_primaries bt709 -color_trc bt709 -colorspace bt709 -crf 22 -preset medium -maxrate 1400k -bufsize 2400k -c:a aac -ar 48000 -ac 2 -b:a 128k -movflags +faststart -metadata 'title=BA-041 / 03_Lock' '08_preview\shots\03_Lock.partial.mp4'
+ffprobe -v error -count_frames -show_entries stream=codec_name,width,height,r_frame_rate,nb_read_frames,sample_rate,channels,pix_fmt,duration:format=duration,size -of json '08_preview\shots\03_Lock.partial.mp4'
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "h264",
+            "width": 960,
+            "height": 540,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "24/1",
+            "duration": "2.000000",
+            "nb_read_frames": "48"
+        },
+        {
+            "codec_name": "aac",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0",
+            "duration": "2.000000",
+            "nb_read_frames": "94"
+        }
+    ],
+    "format": {
+        "duration": "2.000000",
+        "size": "275429"
+    }
+}
+Wrote 08_preview/shots/03_Lock.mp4 528e774276552b4b6535a24d749a7a12a8a46bde6afb950c228c20e2708dc5cb
