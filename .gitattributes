@@ -1,0 +1,7 @@
+# Preserve exact bytes, including checksums, on Windows and Unix.
+* -text
+*.blend binary
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.wav binary
